@@ -205,7 +205,6 @@ def add_patches_recipients(patch_files, to, cc, first_patch_is_cv,
         err = add_patch_recipients(patch_file, to, patch_cc)
         if err is not None:
             return 'adding recipients fail (%s)' % err
-        do_todo(patch_file)
 
 def fillup_cv(patch_file, subject, content):
     print('I will do below to the coverletter (%s)' % patch_file)
@@ -423,6 +422,10 @@ def format_patches(args, on_linux_tree):
                     patch_files[0], base_commit, commit_ids)
         else:
             fillup_cv_from_file(patch_files[0], args.cv)
+
+    for patch_file in patch_files:
+        do_todo(patch_file)
+
     return patch_files, None
 
 def notify_abort(patch_files):
