@@ -1,5 +1,8 @@
 This file contains major changes in each version since v1.0.0
 
+v1.7.0
+- hkml patch format: update base commit properly for cv base commit use case
+
 v1.6.9
 - Do not strip mail body.
 - hkml list: Support showing body lines of keywords (--grep_body_keywords).
