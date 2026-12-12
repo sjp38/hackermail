@@ -589,7 +589,10 @@ def main(args):
 
     print("\nMay I send the patches?  If you say yes, I will do below")
     print()
-    print('    git send-email \\')
+    if args.send_in_reply_to is None:
+        print('    git send-email \\')
+    else:
+        print('    git send-email --in-reply-to %s \\' % args.send_in_reply_to)
     for patch_file in patch_files:
         print('            %s \\' % patch_file)
     print()
@@ -606,8 +609,11 @@ def main(args):
 
     print('Ok, I\'m doing "git send-email".  You will still get ' \
             'the prompts from "git send-email" for final confirmation.')
-    lines = _hkml.cmd_lines_output(
-            ['git', 'send-email', '--confirm', 'always'] + patch_files)
+    cmd = ['git', 'send-email', '--confirm', 'always']
+    if args.send_in_reply_to:
+        cmd += ['--in-reply-to', args.send_in_reply_to]
+    cmd += patch_files
+    lines = _hkml.cmd_lines_output(cmd)
     msgids = []
     for line in lines:
         fields = line.split()
@@ -657,6 +663,8 @@ def set_argparser(parser):
                             help='Cc: recipients')
     parser.add_argument('--cv', metavar='<file>',
                         help='file containing cover letter content')
+    parser.add_argument('--send_in_reply_to', metavar='<msgid>',
+                        help='set --in-reply-to for "git send-email"')
     parser.epilog = ' '.join([
         'If this is called on linux tree and a source file is given to',
         '--to and/or --cc, get_maintainer.pl found maintainers of the file',
