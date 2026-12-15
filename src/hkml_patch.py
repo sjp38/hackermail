@@ -83,15 +83,15 @@ class Patch:
                     tags[tag].append(val)
 
         tag_lines = []
-        first_tags = ['Link:', 'Fixes:', 'Reported-by:', 'Closes:', 'Cc:']
+        first_tags = ['Link:', 'Fixes:', 'Reported-by:', 'Closes:']
         for tag in first_tags:
             if not tag in tags:
                 continue
             for val in tags[tag]:
                 tag_lines.append('%s %s' % (tag, val))
             del tags[tag]
-        last_tags = ['Acked-by:', 'Reviewed-by:', 'Co-developed-by:',
-                     'Signed-off-by:']
+        last_tags = ['Co-developed-by:', 'Signed-off-by:', 'Tested-by:',
+                     'Reviewed-by:', 'Acked-by:', 'Cc:']
         for tag in tags:
             if tag in last_tags:
                 continue
