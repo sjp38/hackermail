@@ -63,8 +63,6 @@ class Patch:
         self.collected_patch_tags[tag_name].append(val)
 
     def format_tags_par(self, orig_tags_par):
-        if len(self.collected_patch_tags) == 0:
-            return orig_tags_par, None
         tags = {}
         orig_tag_lines = orig_tags_par.split('\n')
         for tag_line in orig_tag_lines:
