@@ -58,3 +58,14 @@
 - Add a shortcut to return to draft writing or list after quitting draft edit.
 - 'hkml patch format': Add an option to clean up existing duplicate patches.
 - 'hkml patch format': Add TODO for deleting before sending.
+- Fix crash when adding a tag from the mail view
+
+      File "/home/lkhack/hackermail/src/_hkml_cli.py", line 100, in ask
+        err = selection_handle_fn(data, answer, selection)
+      File "/home/lkhack/hackermail/src/hkml_view_mails.py", line 272, in do_add_tags
+        refresh_list(slist, show_tagged_mails=True)
+        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "/home/lkhack/hackermail/src/hkml_view_mails.py", line 217, in refresh_list
+        collapsed_mails = slist.data.collapsed_mails
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    AttributeError: 'TextViewData' object has no attribute 'collapsed_mails'
